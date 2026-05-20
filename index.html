@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MyDream Learning Platform</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+    line-height:1.6;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 8%;
+    background:linear-gradient(to right,#0f172a,#1e293b);
+    color:white;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    margin-bottom:30px;
+    max-width:550px;
+}
+
+.hero-btn{
+    padding:15px 35px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    background:white;
+    color:#0f172a;
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    width:90%;
+    max-width:500px;
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.section-title{
+    font-size:40px;
+    margin-bottom:50px;
+    color:#0f172a;
+}
+
+.service-container{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.service-card{
+    background:white;
+    width:300px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+}
+
+.service-card img{
+    width:80px;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+
+/* ================= PROFILE CARDS ================= */
+
+.team{
+    padding:80px 8%;
+    background:#e2e8f0;
+    text-align:center;
+}
+
+.team-container{
+    display:flex;
+    gap:25px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.profile-card{
+    background:white;
+    width:280px;
+    padding:25px;
+    border-radius:15px;
+    border:2px solid #38bdf8;
+}
+.profile-card:hover{
+    transform:translateY(-10px);
+}
+
+.profile-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.profile-card h3{
+    margin-bottom:10px;
+}
+
+/* ================= PRICING ================= */
+
+.pricing{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.price-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.price-card{
+    background:white;
+    width:300px;
+    padding:35px;
+    border-radius:15px;
+    border:2px solid #0f172a;
+}
+.price-card:hover{
+   transform:scale(1.05);
+}
+
+.price-card h2{
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:40px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.price-card ul{
+    list-style:none;
+    margin-bottom:25px;
+}
+
+.price-card ul li{
+    margin:10px 0;
+}
+
+.price-btn{
+    padding:12px 30px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.price-btn:hover{
+    background:#38bdf8;
+}
+
+/* ================= TABLE ================= */
+
+.table-section{
+    padding:80px 8%;
+    text-align:center;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+    background:white;
+}
+
+table th{
+    background:#0f172a;
+    color:white;
+    padding:15px;
+}
+
+table td{
+    padding:15px;
+    border:1px solid #ddd;
+}
+tr:hover{
+   background:#f1f5f9;
+}
+/* ================= GALLERY ================= */
+
+.gallery{
+    padding:80px 8%;
+    text-align:center;
+    background:#e2e8f0;
+}
+
+.gallery-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gallery-container img{
+    width:300px;
+    border-radius:12px;
+    transition:0.3s;
+   width:100%;
+   max-width:300px;
+}
+
+.gallery-container img:hover{
+    transform:scale(1.05);
+}
+
+/* ================= LOGIN FORM ================= */
+
+.form-section{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.form-container{
+    max-width:450px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.form-container input{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.form-container input:focus{
+    outline:none;
+    border:2px solid #38bdf8;
+}
+
+.form-container input{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.form-container button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#38bdf8;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.form-container button:hover{
+    background:#0f172a;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0f172a;
+    color:white;
+    padding:40px 8%;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-box{
+    flex:1;
+    min-width:250px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+.footer-box p,
+.footer-box a{
+    color:#ddd;
+    text-decoration:none;
+    display:block;
+    margin:8px 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:40px;
+    }
+
+    header{
+        flex-direction:column;
+    }
+
+    nav{
+        margin-top:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">MyDream</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#price">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>Modern Learning Platform</h1>
+
+        <p>
+            Build your frontend development skills with modern
+            UI design, responsive layouts, and professional
+            CSS styling techniques.
+        </p>
+
+        <button class="hero-btn" onclick="location.href='#contact'">
+             Get Started
+         </button>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+    </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png">
+            <h3>Web Design</h3>
+            <p>Create modern responsive websites with professional UI.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+            <h3>Frontend Development</h3>
+            <p>Learn HTML, CSS, JavaScript, and responsive layouts.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png">
+            <h3>UI/UX Design</h3>
+            <p>Build attractive user-friendly interfaces for applications.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TEAM ================= -->
+
+<section class="team" id="team">
+
+    <h2 class="section-title">Our Team</h2>
+
+    <div class="team-container">
+
+        <div class="profile-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <h3>David Miller</h3>
+            <p>Frontend Developer</p>
+        </div>
+
+        <div class="profile-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <h3>Sophia Lee</h3>
+            <p>UI Designer</p>
+        </div>
+
+        <div class="profile-card">
+            <img src="https://randomuser.me/api/portraits/men/55.jpg">
+            <h3>James Smith</h3>
+            <p>Project Manager</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PRICING ================= -->
+
+<section class="pricing" id="price">
+
+    <h2 class="section-title">Pricing Plans</h2>
+
+    <div class="price-container">
+
+        <div class="price-card">
+            <h2>Basic</h2>
+            <div class="price">5999</div>
+
+            <ul>
+                <li>HTML Basics</li>
+                <li>CSS Basics</li>
+                <li>Projects</li>
+            </ul>
+
+            <button class="price-btn">Choose Plan</button>
+        </div>
+
+        <div class="price-card">
+            <h2>Professional</h2>
+            <div class="price">4900</div>
+
+            <ul>
+                <li>Responsive Design</li>
+                <li>Frontend Projects</li>
+                <li>Support</li>
+            </ul>
+
+            <button class="price-btn">Choose Plan</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TABLE ================= -->
+
+<section class="table-section" id="table">
+
+    <h2 class="section-title">Course Schedule</h2>
+
+    <table>
+
+        <tr>
+            <th>Course</th>
+            <th>Duration</th>
+            <th>Level</th>
+        </tr>
+
+        <tr>
+            <td>HTML</td>
+            <td>2 Weeks</td>
+            <td>Beginner</td>
+        </tr>
+
+        <tr>
+            <td>CSS</td>
+            <td>3 Weeks</td>
+            <td>Intermediate</td>
+        </tr>
+
+        <tr>
+            <td>JavaScript</td>
+            <td>4 Weeks</td>
+            <td>Advanced</td>
+        </tr>
+
+    </table>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery" id="gallery">
+
+    <h2 class="section-title">Gallery</h2>
+
+    <div class="gallery-container">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+
+    </div>
+
+</section>
+
+<!-- ================= LOGIN FORM ================= -->
+
+<section class="form-section" id="contact">
+
+    <h2 class="section-title">Login Form</h2>
+
+    <div class="form-container">
+
+        <form>
+
+            <input type="email" placeholder="Enter Email">
+
+            <input type="password" placeholder="Enter Password">
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>About</h3>
+            <p>
+                MyDream is a modern learning platform for
+                frontend development and UI design.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#price">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+
+            <p>Email: info@mydream.com</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Location: Hyderabad</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
